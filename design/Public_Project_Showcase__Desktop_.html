@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Drip Irrigation — IIC Launchpad Public Showcase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="262673da62ab0a62===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-violet': '#5B3DF5',
+        'electric-violet-tint': '#F3EEFF',
+        'electric-violet-container': '#E4DFFF',
+        'spark-coral': '#FF6B4A',
+        'spark-coral-tint': '#FFEDE9',
+        'spark-coral-container': '#FFDAD2',
+        'paper': '#FAF6EE',
+        'ink': '#12113A',
+        'ink-muted': '#43426D',
+        'lime': '#D4F55C',
+        'on-lime': '#12113A',
+        'mint': '#2FCB9A',
+        'mint-tint': '#E6FAF3',
+        'on-mint': '#0B3B2B',
+        'amber': '#FFB020',
+        'amber-tint': '#FFF6E0',
+        'on-amber': '#3D2600',
+        'rose': '#E5484D',
+        'rose-tint': '#FFEDEA',
+        'on-rose': '#181818',
+        'mist': '#E7E1D6',
+        'light-background': '#FAF6EE',
+        'light-on-background': '#12113A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12113A',
+        'light-surface-container-low': '#F4EFE4',
+        'light-surface-container': '#EFE9DC',
+        'light-surface-variant': '#E7E1D6',
+        'light-on-surface-variant': '#43426D',
+        'light-primary': '#5B3DF5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4DFFF',
+        'light-on-primary-container': '#170065',
+        'light-secondary': '#FF6B4A',
+        'light-on-secondary': '#12113A',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#3D0600',
+        'light-outline': '#7373A1',
+        'light-outline-variant': '#E7E1D6',
+        'dark-background': '#0E0D2B',
+        'dark-on-background': '#FAF6EE',
+        'dark-surface': '#1B1A45',
+        'dark-on-surface': '#FAF6EE',
+        'dark-surface-container-low': '#141338',
+        'dark-surface-container': '#242354',
+        'dark-surface-variant': '#2C2C55',
+        'dark-on-surface-variant': '#C3C2F5',
+        'dark-primary': '#725CFF',
+        'dark-on-primary': '#060606',
+        'dark-primary-container': '#3E04DB',
+        'dark-on-primary-container': '#E4DFFF',
+        'dark-secondary': '#FF6B4A',
+        'dark-on-secondary': '#12113A',
+        'dark-secondary-container': '#8C1900',
+        'dark-on-secondary-container': '#FFDAD2',
+        'dark-outline': '#8D8CBC',
+        'dark-outline-variant': '#2C2C55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'tile-lift': '220ms',
+        'seal-stamp': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tile-lift': '0ms',
+        'seal-stamp': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'tile-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'seal-stamp': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(18, 17, 58, 0.045) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .dark .paper-grain {
+      background-image: radial-gradient(rgba(250, 246, 238, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased paper-grain">
+  <div class="min-h-screen flex flex-col">
+    <!-- Public Visitor Top Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md bg-ink dark:bg-electric-violet flex items-center justify-center text-lime dark:text-light-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rocket_launch</span>
+        </div>
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-headline text-title-lg text-ink dark:text-dark-on-surface">IIC Launchpad</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Public Showcase</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#gallery" class="inline-flex items-center min-h-[44px] px-3 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-ink dark:hover:text-dark-on-surface">
+          All Projects
+        </a>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+        </button>
+        <a href="#sign-in" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+          Campus Sign In
+        </a>
+      </div>
+    </header>
+
+    <!-- Editorial Main -->
+    <main class="flex-1 max-w-[1120px] w-full mx-auto px-gutter-lg py-section flex flex-col gap-section">
+      <!-- HERO: Big Editorial Type + Small "Verified by IIC" Seal -->
+      <section aria-label="Project hero" class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-4 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint-tint text-on-mint font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">public</span>
+              <span>Public Showcase · Copyright Filed</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">COP-011 · Cohort 2026</span>
+          </div>
+
+          <h1 class="font-display text-display-xl-mobile lg:text-display-lg text-ink dark:text-dark-on-surface text-balance">
+            Smart Drip Irrigation for Smallholder Farms
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty">
+            A solar-powered soil-moisture controller that schedules micro-irrigation automatically, cutting campus testbed water usage by 40%.
+          </p>
+        </div>
+
+        <!-- Small "Verified by IIC" Seal -->
+        <div class="shrink-0 flex flex-col items-center gap-2 self-start md:self-end">
+          <div class="relative w-24 h-24 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full text-ink dark:text-electric-violet" aria-hidden="true">
+              <path d="M60 4 L69 11 L80 8 L86 18 L97 19 L99 30 L109 35 L107 46 L115 54 L109 64 L114 75 L105 82 L106 93 L95 96 L92 107 L81 106 L74 115 L64 110 L54 116 L46 108 L35 111 L30 101 L19 100 L18 89 L8 84 L11 73 L4 64 L10 54 L6 43 L15 36 L14 25 L25 22 L28 11 L39 12 L46 4 L56 9 Z" fill="currentColor"></path>
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#FF6B4A" stroke-width="2.5" stroke-dasharray="4 3"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-lime dark:text-light-on-primary text-center px-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+              <span class="font-mono text-[9px] font-semibold tracking-wider leading-tight mt-0.5">VERIFIED<br>BY IIC</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABSTRACT & IMPACT TAGS -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-ink dark:text-dark-on-surface">Public Abstract</h2>
+          <p class="font-body text-body-lg text-ink dark:text-dark-on-surface leading-relaxed text-pretty">
+            Smallholder vegetable plots often lose up to half of pumped groundwater to fixed-timer irrigation. Our team built a weather-sealed soil-capacitance node and solar latching-valve controller that waters roots only when moisture drops below crop-specific thresholds.
+          </p>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed text-pretty">
+            Tested across three campus polyhouse beds over 90 days, the system reduced water draw by 40% while maintaining yield parity. Hardware schematics and firmware are released for educational demonstration following copyright registration.
+          </p>
+        </div>
+
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <!-- Impact Tags -->
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-3">
+            <h2 class="font-headline text-title-lg text-ink dark:text-dark-on-surface">Impact tags</h2>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-mint-tint text-on-mint font-label text-label-sm">SDG 6 · Clean Water</span>
+              <span class="px-3 py-1 rounded-full bg-electric-violet-tint dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">AgriTech</span>
+              <span class="px-3 py-1 rounded-full bg-lime text-on-lime font-label text-label-sm">40% Water Saved</span>
+              <span class="px-3 py-1 rounded-full bg-spark-coral-tint text-light-on-secondary-container font-label text-label-sm">Solar Powered</span>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-ink dark:text-dark-on-surface font-label text-label-sm">Campus Testbed</span>
+            </div>
+          </div>
+
+          <!-- Team (Names Hidden for Under-18 Members) -->
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-3">
+            <h2 class="font-headline text-title-lg text-ink dark:text-dark-on-surface">Project team</h2>
+            <ul class="flex flex-col gap-2.5">
+              <li class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-electric-violet text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">RD</span>
+                <div>
+                  <p class="font-label text-label-lg text-ink dark:text-dark-on-surface">Rohan Deshmukh</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lead · Mechanical Engg.</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-electric-violet text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">AS</span>
+                <div>
+                  <p class="font-label text-label-lg text-ink dark:text-dark-on-surface">Ananya Sharma</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Embedded Systems · ECE</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_person</span>
+                </span>
+                <div>
+                  <p class="font-label text-label-lg text-ink dark:text-dark-on-surface">Team Member (Under 18)</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Name hidden · Minor privacy protection</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-mint text-on-mint font-label text-label-sm flex items-center justify-center shrink-0">MI</span>
+                <div>
+                  <p class="font-label text-label-lg text-ink dark:text-dark-on-surface">Dr. Meera Iyer</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Faculty Mentor · Mech</p>
+                </div>
+              </li>
+            </ul>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              Note: Names of contributors under 18 are withheld in accordance with IIC Launchpad’s minor-protection policy.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- GALLERY -->
+      <section aria-label="Project gallery" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-ink dark:text-dark-on-surface">Gallery</h2>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Approved public visuals</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <!-- Gallery Card 1 -->
+          <figure class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden shadow-sm">
+            <div class="h-44 bg-electric-violet-tint dark:bg-dark-primary-container flex items-center justify-center p-4">
+              <svg viewBox="0 0 180 100" class="w-full h-full text-ink dark:text-dark-on-primary-container" aria-hidden="true">
+                <rect x="20" y="20" width="140" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"></rect>
+                <circle cx="55" cy="50" r="14" fill="#2FCB9A"></circle>
+                <line x1="82" y1="42" x2="140" y2="42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></line>
+                <line x1="82" y1="58" x2="122" y2="58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></line>
+              </svg>
+            </div>
+            <figcaption class="p-3.5 font-label text-label-lg text-ink dark:text-dark-on-surface">
+              Soil Moisture Sensor Node
+            </figcaption>
+          </figure>
+
+          <!-- Gallery Card 2 -->
+          <figure class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden shadow-sm">
+            <div class="h-44 bg-spark-coral-tint dark:bg-dark-secondary-container flex items-center justify-center p-4">
+              <svg viewBox="0 0 180 100" class="w-full h-full text-ink dark:text-dark-on-secondary-container" aria-hidden="true">
+                <rect x="35" y="16" width="110" height="68" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"></rect>
+                <rect x="52" y="30" width="32" height="40" rx="4" fill="#D4F55C" stroke="currentColor" stroke-width="2"></rect>
+                <circle cx="116" cy="50" r="16" fill="#FF6B4A"></circle>
+              </svg>
+            </div>
+            <figcaption class="p-3.5 font-label text-label-lg text-ink dark:text-dark-on-surface">
+              Solar Valve Controller Box
+            </figcaption>
+          </figure>
+
+          <!-- Gallery Card 3 -->
+          <figure class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden shadow-sm">
+            <div class="h-44 bg-mint-tint flex items-center justify-center p-4">
+              <svg viewBox="0 0 180 100" class="w-full h-full text-on-mint" aria-hidden="true">
+                <polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="20,76 55,64 90,52 125,36 160,24"></polyline>
+                <circle cx="160" cy="24" r="6" fill="#5B3DF5"></circle>
+              </svg>
+            </div>
+            <figcaption class="p-3.5 font-label text-label-lg text-ink dark:text-dark-on-surface">
+              90-Day Water Savings Curve
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <!-- Public Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-gutter-md px-gutter-lg text-center">
+      <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Published with creator consent via IIC Launchpad · No private drafts or unreleased IP data are exposed on this page.
+      </p>
+    </footer>
+  </div>
+
+
+</body></html>

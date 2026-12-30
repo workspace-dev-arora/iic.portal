@@ -1,0 +1,6 @@
+{
+  "name": "IIC Launchpad",
+  "description": "Institution's Innovation Council workspace for private IP Hold repositories, guided patent drafting, faculty reviews, and tamper-evident SHA-256 audit chains.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

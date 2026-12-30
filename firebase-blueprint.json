@@ -1,0 +1,417 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user profile with PII isolated to owner or admin read access.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INVITED", "DEACTIVATED"] },
+        "dobBand": { "type": "string", "enum": ["UNDER_18", "18_PLUS"] },
+        "isExternal": { "type": "boolean" },
+        "mfaVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "instituteId", "email", "name", "departmentId", "status", "dobBand", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted server/admin-provisioned marker document granting admin privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "CONVENER", "IPR_COORDINATOR"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "grantedAt"]
+    },
+    "Institute": {
+      "title": "Institute",
+      "description": "Institution configuration record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "currentIicCycle": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "stalledThresholdDays": { "type": "number" }
+      },
+      "required": ["id", "name", "code"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Academic department reference record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 20 }
+      },
+      "required": ["id", "instituteId", "name", "code"]
+    },
+    "Theme": {
+      "title": "Theme",
+      "description": "IIC innovation theme reference record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 20 }
+      },
+      "required": ["id", "instituteId", "name", "code"]
+    },
+    "RoleAssignment": {
+      "title": "RoleAssignment",
+      "description": "Time-bounded RBAC scope assignment managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "maxLength": 40 },
+        "scopeType": { "type": "string", "enum": ["INSTITUTE", "DEPARTMENT", "THEME", "PROJECT"] },
+        "scopeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "startsOn": { "type": "string", "maxLength": 10 },
+        "endsOn": { "type": "string", "maxLength": 10 }
+      },
+      "required": ["id", "instituteId", "userId", "role", "scopeType", "scopeId", "startsOn"]
+    },
+    "Grant": {
+      "title": "Grant",
+      "description": "Explicit time-bounded IPR draft read/review grant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "granteeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resourceType": { "type": "string", "enum": ["IPR_REQUEST", "IPR_DRAFT", "PROJECT"] },
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "permission": { "type": "string", "enum": ["ipr.read_draft", "ipr.review"] },
+        "reason": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "isBreakGlass": { "type": "boolean" }
+      },
+      "required": ["id", "granteeId", "resourceType", "resourceId", "permission", "reason", "isBreakGlass"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Innovation project record enforcing ipHold => PRIVATE invariant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "abstract": { "type": "string", "maxLength": 4000 },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "themeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["IDEA", "BUILDING", "PROTOTYPE", "COMPLETED"] },
+        "visibility": { "type": "string", "enum": ["PRIVATE", "INSTITUTE", "PUBLIC_SHOWCASE"] },
+        "ipHold": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "instituteId", "ownerId", "code", "title", "departmentId", "themeId", "status", "visibility", "ipHold", "archived", "createdAt", "updatedAt"]
+    },
+    "ProjectMember": {
+      "title": "ProjectMember",
+      "description": "Membership record controlling access to project sub-resources.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectRole": { "type": "string", "enum": ["OWNER", "CONTRIBUTOR", "VIEWER", "MENTOR"] },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "projectId", "userId", "projectRole", "active"]
+    },
+    "Milestone": {
+      "title": "Milestone",
+      "description": "Project milestone record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": { "type": "string", "enum": ["PENDING", "IN_PROGRESS", "DONE"] }
+      },
+      "required": ["id", "projectId", "ownerId", "title", "status"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Polymorphic comment on a project, file, milestone, or draft.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 }
+      },
+      "required": ["id", "projectId", "authorId", "body"]
+    },
+    "FileRecord": {
+      "title": "FileRecord",
+      "description": "Logical project file metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 240 }
+      },
+      "required": ["id", "projectId", "name"]
+    },
+    "FileVersion": {
+      "title": "FileVersion",
+      "description": "Immutable insert-only file version metadata with SHA-256 digest.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploaderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sha256": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "scanStatus": { "type": "string", "enum": ["PENDING", "CLEAN", "INFECTED"] }
+      },
+      "required": ["id", "fileId", "projectId", "uploaderId", "sha256", "scanStatus"]
+    },
+    "IprRequest": {
+      "title": "IprRequest",
+      "description": "Confidential IPR filing request record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["PATENT", "COPYRIGHT"] },
+        "stage": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["OPEN", "ON_HOLD", "WITHDRAWN", "CLOSED"] }
+      },
+      "required": ["id", "projectId", "ownerId", "type", "stage", "status"]
+    },
+    "IprInventor": {
+      "title": "IprInventor",
+      "description": "Inventor/author confirmation record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "requestId"]
+    },
+    "IprDraft": {
+      "title": "IprDraft",
+      "description": "Immutable once locked Patent/Copyright draft version.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "locked": { "type": "boolean" }
+      },
+      "required": ["id", "requestId", "projectId", "locked"]
+    },
+    "IprReview": {
+      "title": "IprReview",
+      "description": "Expert or coordinator review record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "decision": { "type": "string", "enum": ["ACCEPT", "APPROVE", "RETURN"] }
+      },
+      "required": ["id", "requestId", "reviewerId", "decision"]
+    },
+    "TemplateVersion": {
+      "title": "TemplateVersion",
+      "description": "Versioned Patent/Copyright draft format template.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "published": { "type": "boolean" }
+      },
+      "required": ["id", "title", "published"]
+    },
+    "DeadlineRule": {
+      "title": "DeadlineRule",
+      "description": "Configurable statutory deadline rule.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 200 }
+      },
+      "required": ["id", "label"]
+    },
+    "FeeRule": {
+      "title": "FeeRule",
+      "description": "Configurable statutory fee tier rule.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 200 }
+      },
+      "required": ["id", "label"]
+    },
+    "RubricConfig": {
+      "title": "RubricConfig",
+      "description": "IIC cycle rating rubric config.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cycle": { "type": "string", "minLength": 4, "maxLength": 20 }
+      },
+      "required": ["id", "cycle"]
+    },
+    "Approval": {
+      "title": "Approval",
+      "description": "Governance approval queue item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] }
+      },
+      "required": ["id", "requestedBy", "status"]
+    },
+    "AuditEvent": {
+      "title": "AuditEvent",
+      "description": "Append-only SHA-256 hash-chained audit trail event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "hash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" }
+      },
+      "required": ["id", "actorId", "action", "hash"]
+    },
+    "ConsentRecord": {
+      "title": "ConsentRecord",
+      "description": "DPDP consent record scoped to userId.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "purpose": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["id", "userId", "purpose"]
+    },
+    "DataPrincipalRequest": {
+      "title": "DataPrincipalRequest",
+      "description": "DPDP access/correction/erasure request with 90-day clock.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["ACCESS", "CORRECTION", "ERASURE"] },
+        "details": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "COMPLETED", "REJECTED"] }
+      },
+      "required": ["id", "userId", "type", "details", "status"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "In-app notification scoped to recipient userId.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "title", "read"]
+    },
+    "NotificationPreference": {
+      "title": "NotificationPreference",
+      "description": "Per-user notification preferences.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["id", "userId"]
+    },
+    "JobRun": {
+      "title": "JobRun",
+      "description": "Background job execution history (admin only).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobName": { "type": "string", "minLength": 1, "maxLength": 64 }
+      },
+      "required": ["id", "jobName"]
+    },
+    "EvidenceExport": {
+      "title": "EvidenceExport",
+      "description": "Generated evidence pack metadata (admin/convener only).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "generatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["id", "generatedBy"]
+    },
+    "IdempotencyKey": {
+      "title": "IdempotencyKey",
+      "description": "Internal idempotency replay record.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["key"]
+    },
+    "ConnectionTest": {
+      "title": "ConnectionTest",
+      "description": "Connectivity check document.",
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "maxLength": 20 }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "Private user profiles (PII restricted to owner or admin)." },
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminMarker" }, "description": "Admin role markers (admin-write only)." },
+    "/institutes/{instituteId}": { "schema": { "$ref": "#/entities/Institute" }, "description": "Institute config." },
+    "/departments/{departmentId}": { "schema": { "$ref": "#/entities/Department" }, "description": "Departments catalog." },
+    "/themes/{themeId}": { "schema": { "$ref": "#/entities/Theme" }, "description": "Innovation themes catalog." },
+    "/role_assignments/{assignmentId}": { "schema": { "$ref": "#/entities/RoleAssignment" }, "description": "Scoped role assignments." },
+    "/grants/{grantId}": { "schema": { "$ref": "#/entities/Grant" }, "description": "Explicit IPR read/review grants." },
+    "/projects/{projectId}": { "schema": { "$ref": "#/entities/Project" }, "description": "Innovation projects." },
+    "/project_members/{memberId}": { "schema": { "$ref": "#/entities/ProjectMember" }, "description": "Project membership records." },
+    "/milestones/{milestoneId}": { "schema": { "$ref": "#/entities/Milestone" }, "description": "Project milestones." },
+    "/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Polymorphic comments." },
+    "/files/{fileId}": { "schema": { "$ref": "#/entities/FileRecord" }, "description": "Logical file metadata." },
+    "/file_versions/{versionId}": { "schema": { "$ref": "#/entities/FileVersion" }, "description": "Insert-only file versions." },
+    "/ipr_requests/{requestId}": { "schema": { "$ref": "#/entities/IprRequest" }, "description": "Confidential IPR requests." },
+    "/ipr_inventors/{inventorId}": { "schema": { "$ref": "#/entities/IprInventor" }, "description": "Inventor confirmations." },
+    "/ipr_drafts/{draftId}": { "schema": { "$ref": "#/entities/IprDraft" }, "description": "Immutable once locked IPR drafts." },
+    "/ipr_reviews/{reviewId}": { "schema": { "$ref": "#/entities/IprReview" }, "description": "Reviewer decisions." },
+    "/template_versions/{templateId}": { "schema": { "$ref": "#/entities/TemplateVersion" }, "description": "IPR format templates." },
+    "/deadline_rules/{ruleId}": { "schema": { "$ref": "#/entities/DeadlineRule" }, "description": "Deadline rules." },
+    "/fee_rules/{ruleId}": { "schema": { "$ref": "#/entities/FeeRule" }, "description": "Fee rules." },
+    "/rubric_configs/{rubricId}": { "schema": { "$ref": "#/entities/RubricConfig" }, "description": "IIC rubric configs." },
+    "/approvals/{approvalId}": { "schema": { "$ref": "#/entities/Approval" }, "description": "Approval queue items." },
+    "/audit_events/{eventId}": { "schema": { "$ref": "#/entities/AuditEvent" }, "description": "Append-only SHA-256 audit events." },
+    "/consents/{consentId}": { "schema": { "$ref": "#/entities/ConsentRecord" }, "description": "DPDP consent records." },
+    "/data_principal_requests/{requestId}": { "schema": { "$ref": "#/entities/DataPrincipalRequest" }, "description": "DPDP data principal requests." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationRecord" }, "description": "User notifications." },
+    "/notification_preferences/{prefId}": { "schema": { "$ref": "#/entities/NotificationPreference" }, "description": "Notification preferences." },
+    "/jobs/{jobId}": { "schema": { "$ref": "#/entities/JobRun" }, "description": "Background job runs." },
+    "/exports/{exportId}": { "schema": { "$ref": "#/entities/EvidenceExport" }, "description": "Evidence exports." },
+    "/idempotency_keys/{key}": { "schema": { "$ref": "#/entities/IdempotencyKey" }, "description": "Idempotency records." },
+    "/test/{docId}": { "schema": { "$ref": "#/entities/ConnectionTest" }, "description": "Connection health check doc." }
+  }
+}

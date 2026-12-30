@@ -1,0 +1,522 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'ashish.deo.tripathi@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwnerUid(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // --- Validation Blueprints (Mirroring firebase-blueprint.json) ---
+    function isValidUser(data) {
+      return data.keys().hasAll(['id', 'instituteId', 'email', 'name', 'departmentId', 'status', 'dobBand', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'instituteId', 'email', 'name', 'initials', 'departmentId', 'status', 'dobBand', 'isExternal', 'mfaVerified', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.instituteId)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && isValidId(data.departmentId)
+        && data.status in ['ACTIVE', 'INVITED', 'DEACTIVATED']
+        && data.dobBand in ['UNDER_18', '18_PLUS']
+        && (!('initials' in data) || (data.initials is string && data.initials.size() >= 1 && data.initials.size() <= 8))
+        && (!('isExternal' in data) || data.isExternal is bool)
+        && (!('mfaVerified' in data) || data.mfaVerified is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMarker(data) {
+      return data.keys().hasAll(['uid', 'role', 'grantedAt'])
+        && data.keys().hasOnly(['uid', 'role', 'grantedAt'])
+        && isValidId(data.uid)
+        && data.role in ['SUPER_ADMIN', 'CONVENER', 'IPR_COORDINATOR']
+        && data.grantedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['id', 'instituteId', 'ownerId', 'code', 'title', 'departmentId', 'themeId', 'status', 'visibility', 'ipHold', 'archived', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'instituteId', 'ownerId', 'code', 'title', 'abstract', 'departmentId', 'themeId', 'status', 'visibility', 'ipHold', 'archived', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.instituteId)
+        && isValidId(data.ownerId)
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 64
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && (!('abstract' in data) || (data.abstract is string && data.abstract.size() <= 4000))
+        && isValidId(data.departmentId)
+        && isValidId(data.themeId)
+        && data.status in ['IDEA', 'BUILDING', 'PROTOTYPE', 'COMPLETED']
+        && data.visibility in ['PRIVATE', 'INSTITUTE', 'PUBLIC_SHOWCASE']
+        && data.ipHold is bool
+        && (!data.ipHold || data.visibility == 'PRIVATE')
+        && data.archived is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMilestone(data) {
+      return data.keys().hasAll(['id', 'projectId', 'ownerId', 'title', 'status'])
+        && data.keys().hasOnly(['id', 'projectId', 'ownerId', 'title', 'status'])
+        && isValidId(data.id)
+        && isValidId(data.projectId)
+        && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.status in ['PENDING', 'IN_PROGRESS', 'DONE'];
+    }
+
+    function isValidComment(data) {
+      return data.keys().hasAll(['id', 'projectId', 'authorId', 'body'])
+        && data.keys().hasOnly(['id', 'projectId', 'authorId', 'body'])
+        && isValidId(data.id)
+        && isValidId(data.projectId)
+        && isValidId(data.authorId)
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 2000;
+    }
+
+    function isValidFileRecord(data) {
+      return data.keys().hasAll(['id', 'projectId', 'name'])
+        && data.keys().hasOnly(['id', 'projectId', 'name'])
+        && isValidId(data.id)
+        && isValidId(data.projectId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 240;
+    }
+
+    function isValidFileVersion(data) {
+      return data.keys().hasAll(['id', 'fileId', 'projectId', 'uploaderId', 'sha256', 'scanStatus'])
+        && data.keys().hasOnly(['id', 'fileId', 'projectId', 'uploaderId', 'sha256', 'scanStatus'])
+        && isValidId(data.id)
+        && isValidId(data.fileId)
+        && isValidId(data.projectId)
+        && isValidId(data.uploaderId)
+        && data.sha256 is string && data.sha256.size() == 64 && data.sha256.matches('^[a-f0-9]{64}$')
+        && data.scanStatus in ['PENDING', 'CLEAN', 'INFECTED'];
+    }
+
+    function isValidIprRequest(data) {
+      return data.keys().hasAll(['id', 'projectId', 'ownerId', 'type', 'stage', 'status'])
+        && data.keys().hasOnly(['id', 'projectId', 'ownerId', 'type', 'stage', 'status'])
+        && isValidId(data.id)
+        && isValidId(data.projectId)
+        && isValidId(data.ownerId)
+        && data.type in ['PATENT', 'COPYRIGHT']
+        && data.stage is string && data.stage.size() >= 1 && data.stage.size() <= 40
+        && data.status in ['OPEN', 'ON_HOLD', 'WITHDRAWN', 'CLOSED'];
+    }
+
+    function isValidIprDraft(data) {
+      return data.keys().hasAll(['id', 'requestId', 'projectId', 'locked'])
+        && data.keys().hasOnly(['id', 'requestId', 'projectId', 'locked'])
+        && isValidId(data.id)
+        && isValidId(data.requestId)
+        && isValidId(data.projectId)
+        && data.locked is bool;
+    }
+
+    function isValidAuditEvent(data) {
+      return data.keys().hasAll(['id', 'actorId', 'action', 'hash'])
+        && data.keys().hasOnly(['id', 'actorId', 'action', 'hash'])
+        && isValidId(data.id)
+        && isValidId(data.actorId)
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 120
+        && data.hash is string && data.hash.size() == 64 && data.hash.matches('^[a-f0-9]{64}$');
+    }
+
+    function isValidConsent(data) {
+      return data.keys().hasAll(['id', 'userId', 'purpose'])
+        && data.keys().hasOnly(['id', 'userId', 'purpose'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.purpose is string && data.purpose.size() >= 1 && data.purpose.size() <= 60;
+    }
+
+    function isValidDataPrincipalRequest(data) {
+      return data.keys().hasAll(['id', 'userId', 'type', 'details', 'status'])
+        && data.keys().hasOnly(['id', 'userId', 'type', 'details', 'status'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.type in ['ACCESS', 'CORRECTION', 'ERASURE']
+        && data.details is string && data.details.size() >= 1 && data.details.size() <= 1500
+        && data.status in ['OPEN', 'IN_PROGRESS', 'COMPLETED', 'REJECTED'];
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['id', 'userId', 'title', 'read'])
+        && data.keys().hasOnly(['id', 'userId', 'title', 'read'])
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.read is bool;
+    }
+
+    function isProjectOwner(projectId) {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/projects/$(projectId))
+        && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    // --- Test Connection Health Check ---
+    match /test/{docId} {
+      allow get: if isValidId(docId);
+      allow list, create, update, delete: if false;
+    }
+
+    // --- Users (PII strictly isolated to owner or admin) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwnerUid(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUser(incoming())
+        && incoming().id == userId
+        && (isOwnerUid(userId) || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().status == 'ACTIVE'
+        && (!('mfaVerified' in incoming()) || incoming().mfaVerified == false || isAdmin());
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUser(incoming())
+        && incoming().id == existing().id
+        && incoming().instituteId == existing().instituteId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwnerUid(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'initials', 'updatedAt']))
+        );
+      allow delete: if isAdmin();
+    }
+
+    // --- Admin Markers (Admin-only, never self-assigned) ---
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwnerUid(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(uid) && isValidAdminMarker(incoming());
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+
+    // --- Reference Data (Read by signed-in users, write by Admin only) ---
+    match /institutes/{instituteId} {
+      allow get: if isValidId(instituteId) && isSignedIn();
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(instituteId);
+    }
+    match /departments/{departmentId} {
+      allow get: if isValidId(departmentId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create, update, delete: if isAdmin() && isValidId(departmentId);
+    }
+    match /themes/{themeId} {
+      allow get: if isValidId(themeId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create, update, delete: if isAdmin() && isValidId(themeId);
+    }
+
+    // --- Role Assignments & Grants (Admin-only write) ---
+    match /role_assignments/{assignmentId} {
+      allow get: if isValidId(assignmentId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create, update, delete: if isAdmin() && isValidId(assignmentId);
+    }
+    match /grants/{grantId} {
+      allow get: if isValidId(grantId) && (isAdmin() || (isSignedIn() && existing().granteeId == request.auth.uid));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.granteeId == request.auth.uid);
+      allow create, update, delete: if isAdmin() && isValidId(grantId);
+    }
+
+    // --- Projects (Enforces ipHold => PRIVATE & strict owner/admin rules) ---
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (
+        (existing().visibility == 'PUBLIC_SHOWCASE' && !existing().ipHold) ||
+        (isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin()))
+      );
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().id == projectId
+        && incoming().ownerId == request.auth.uid
+        && incoming().visibility == 'PRIVATE'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().id == existing().id
+        && incoming().instituteId == existing().instituteId
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            !existing().archived
+            && existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'abstract', 'status', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // --- Project Members, Milestones, Comments ---
+    match /project_members/{memberId} {
+      allow get: if isValidId(memberId) && isSignedIn() && (isAdmin() || existing().userId == request.auth.uid || isProjectOwner(existing().projectId));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create, update, delete: if isAdmin() && isValidId(memberId);
+    }
+
+    match /milestones/{milestoneId} {
+      allow get: if isValidId(milestoneId) && isSignedIn() && (isAdmin() || isProjectOwner(existing().projectId));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(milestoneId)
+        && isValidMilestone(incoming())
+        && incoming().id == milestoneId
+        && incoming().ownerId == request.auth.uid
+        && isProjectOwner(incoming().projectId);
+      allow update: if isVerifiedUser()
+        && isValidId(milestoneId)
+        && isValidMilestone(incoming())
+        && incoming().id == existing().id
+        && incoming().projectId == existing().projectId
+        && incoming().ownerId == existing().ownerId
+        && (isAdmin() || (isProjectOwner(existing().projectId) && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'status'])));
+      allow delete: if isAdmin() && isValidId(milestoneId);
+    }
+
+    match /comments/{commentId} {
+      allow get: if isValidId(commentId) && isSignedIn() && (isAdmin() || existing().authorId == request.auth.uid || isProjectOwner(existing().projectId));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.authorId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(commentId)
+        && isValidComment(incoming())
+        && incoming().id == commentId
+        && incoming().authorId == request.auth.uid
+        && isProjectOwner(incoming().projectId);
+      allow update: if isVerifiedUser()
+        && isValidId(commentId)
+        && isValidComment(incoming())
+        && incoming().id == existing().id
+        && incoming().projectId == existing().projectId
+        && incoming().authorId == existing().authorId
+        && (isAdmin() || (existing().authorId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['body'])));
+      allow delete: if isAdmin() && isValidId(commentId);
+    }
+
+    // --- Files & Insert-Only File Versions ---
+    match /files/{fileId} {
+      allow get: if isValidId(fileId) && isSignedIn() && (isAdmin() || isProjectOwner(existing().projectId));
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(fileId)
+        && isValidFileRecord(incoming())
+        && incoming().id == fileId
+        && isProjectOwner(incoming().projectId);
+      allow update: if isAdmin() && isValidId(fileId) && isValidFileRecord(incoming());
+      allow delete: if isAdmin() && isValidId(fileId);
+    }
+
+    match /file_versions/{versionId} {
+      allow get: if isValidId(versionId) && isSignedIn() && (isAdmin() || existing().uploaderId == request.auth.uid || isProjectOwner(existing().projectId));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.uploaderId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(versionId)
+        && isValidFileVersion(incoming())
+        && incoming().id == versionId
+        && incoming().uploaderId == request.auth.uid
+        && incoming().scanStatus == 'PENDING'
+        && isProjectOwner(incoming().projectId);
+      allow update, delete: if false; // Insert-only invariant
+    }
+
+    // --- IPR Requests, Inventors, Drafts, Reviews ---
+    match /ipr_requests/{requestId} {
+      allow get: if isValidId(requestId) && isSignedIn() && (isAdmin() || existing().ownerId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(requestId)
+        && isValidIprRequest(incoming())
+        && incoming().id == requestId
+        && incoming().ownerId == request.auth.uid
+        && incoming().stage == 'DRAFT_IDEA'
+        && incoming().status == 'OPEN'
+        && isProjectOwner(incoming().projectId);
+      allow update: if isVerifiedUser()
+        && isValidId(requestId)
+        && isValidIprRequest(incoming())
+        && incoming().id == existing().id
+        && incoming().projectId == existing().projectId
+        && incoming().ownerId == existing().ownerId
+        && existing().status != 'CLOSED'
+        && isAdmin();
+      allow delete: if false;
+    }
+
+    match /ipr_inventors/{inventorId} {
+      allow get: if isValidId(inventorId) && isSignedIn() && (isAdmin() || existing().userId == request.auth.uid);
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(inventorId);
+    }
+
+    match /ipr_drafts/{draftId} {
+      allow get: if isValidId(draftId) && isSignedIn() && (isAdmin() || isProjectOwner(existing().projectId));
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(draftId)
+        && isValidIprDraft(incoming())
+        && incoming().id == draftId
+        && isProjectOwner(incoming().projectId);
+      allow update: if isVerifiedUser()
+        && isValidId(draftId)
+        && isValidIprDraft(incoming())
+        && incoming().id == existing().id
+        && incoming().requestId == existing().requestId
+        && incoming().projectId == existing().projectId
+        && !existing().locked
+        && (isAdmin() || isProjectOwner(existing().projectId));
+      allow delete: if false; // Immutable drafts
+    }
+
+    match /ipr_reviews/{reviewId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(reviewId);
+    }
+
+    // --- Templates, Rules, Rubrics ---
+    match /template_versions/{templateId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isAdmin() && isValidId(templateId);
+    }
+    match /deadline_rules/{ruleId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isAdmin() && isValidId(ruleId);
+    }
+    match /fee_rules/{ruleId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isAdmin() && isValidId(ruleId);
+    }
+    match /rubric_configs/{rubricId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if isAdmin() && isValidId(rubricId);
+    }
+
+    // --- Approvals ---
+    match /approvals/{approvalId} {
+      allow get: if isValidId(approvalId) && isSignedIn() && (isAdmin() || existing().requestedBy == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.requestedBy == request.auth.uid);
+      allow create, update, delete: if isAdmin() && isValidId(approvalId);
+    }
+
+    // --- Append-Only Audit Events ---
+    match /audit_events/{eventId} {
+      allow get: if isValidId(eventId) && isSignedIn() && (isAdmin() || existing().actorId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.actorId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(eventId)
+        && isValidAuditEvent(incoming())
+        && incoming().id == eventId
+        && incoming().actorId == request.auth.uid;
+      allow update, delete: if false; // Append-only hash chain
+    }
+
+    // --- DPDP Consents & Requests ---
+    match /consents/{consentId} {
+      allow get: if isValidId(consentId) && isSignedIn() && (isAdmin() || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(consentId)
+        && isValidConsent(incoming())
+        && incoming().id == consentId
+        && (incoming().userId == request.auth.uid || isAdmin());
+      allow update: if isVerifiedUser()
+        && isValidId(consentId)
+        && isValidConsent(incoming())
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && (isAdmin() || existing().userId == request.auth.uid);
+      allow delete: if false;
+    }
+
+    match /data_principal_requests/{requestId} {
+      allow get: if isValidId(requestId) && isSignedIn() && (isAdmin() || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(requestId)
+        && isValidDataPrincipalRequest(incoming())
+        && incoming().id == requestId
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'OPEN';
+      allow update: if isAdmin() && isValidId(requestId) && isValidDataPrincipalRequest(incoming());
+      allow delete: if false;
+    }
+
+    // --- Notifications, Jobs, Exports, Idempotency ---
+    match /notifications/{notificationId} {
+      allow get: if isValidId(notificationId) && isSignedIn() && (isAdmin() || existing().userId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow create: if isAdmin() && isValidId(notificationId) && isValidNotification(incoming());
+      allow update: if isVerifiedUser()
+        && isValidId(notificationId)
+        && isValidNotification(incoming())
+        && (isAdmin() || existing().userId == request.auth.uid)
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().title == existing().title
+        && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+      allow delete: if isAdmin() && isValidId(notificationId);
+    }
+
+    match /notification_preferences/{prefId} {
+      allow get: if isValidId(prefId) && isSignedIn() && (isAdmin() || existing().userId == request.auth.uid);
+      allow list: if isAdmin();
+      allow create, update: if isVerifiedUser() && isValidId(prefId) && incoming().userId == request.auth.uid;
+      allow delete: if isAdmin() && isValidId(prefId);
+    }
+
+    match /jobs/{jobId} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+    match /exports/{exportId} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+    match /idempotency_keys/{key} {
+      allow read, write: if false; // Server-side only
+    }
+  }
+}

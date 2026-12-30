@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approvals Queue &amp; Scope Manager — IIC Launchpad</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="262673da62ab0a62===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-violet': '#5B3DF5',
+        'electric-violet-tint': '#F3EEFF',
+        'electric-violet-container': '#E4DFFF',
+        'spark-coral': '#FF6B4A',
+        'spark-coral-tint': '#FFEDE9',
+        'spark-coral-container': '#FFDAD2',
+        'paper': '#FAF6EE',
+        'ink': '#12113A',
+        'ink-muted': '#43426D',
+        'lime': '#D4F55C',
+        'on-lime': '#12113A',
+        'mint': '#2FCB9A',
+        'mint-tint': '#E6FAF3',
+        'on-mint': '#0B3B2B',
+        'amber': '#FFB020',
+        'amber-tint': '#FFF6E0',
+        'on-amber': '#3D2600',
+        'rose': '#E5484D',
+        'rose-tint': '#FFEDEA',
+        'on-rose': '#181818',
+        'mist': '#E7E1D6',
+        'light-background': '#FAF6EE',
+        'light-on-background': '#12113A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12113A',
+        'light-surface-container-low': '#F4EFE4',
+        'light-surface-container': '#EFE9DC',
+        'light-surface-variant': '#E7E1D6',
+        'light-on-surface-variant': '#43426D',
+        'light-primary': '#5B3DF5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4DFFF',
+        'light-on-primary-container': '#170065',
+        'light-secondary': '#FF6B4A',
+        'light-on-secondary': '#12113A',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#3D0600',
+        'light-outline': '#7373A1',
+        'light-outline-variant': '#E7E1D6',
+        'dark-background': '#0E0D2B',
+        'dark-on-background': '#FAF6EE',
+        'dark-surface': '#1B1A45',
+        'dark-on-surface': '#FAF6EE',
+        'dark-surface-container-low': '#141338',
+        'dark-surface-container': '#242354',
+        'dark-surface-variant': '#2C2C55',
+        'dark-on-surface-variant': '#C3C2F5',
+        'dark-primary': '#725CFF',
+        'dark-on-primary': '#060606',
+        'dark-primary-container': '#3E04DB',
+        'dark-on-primary-container': '#E4DFFF',
+        'dark-secondary': '#FF6B4A',
+        'dark-on-secondary': '#12113A',
+        'dark-secondary-container': '#8C1900',
+        'dark-on-secondary-container': '#FFDAD2',
+        'dark-outline': '#8D8CBC',
+        'dark-outline-variant': '#2C2C55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'tile-lift': '220ms',
+        'seal-stamp': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tile-lift': '0ms',
+        'seal-stamp': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'tile-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'seal-stamp': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(18, 17, 58, 0.045) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .dark .paper-grain {
+      background-image: radial-gradient(rgba(250, 246, 238, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased paper-grain">
+  <div class="min-h-screen flex">
+    <!-- Left Navigation Rail -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-screen bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-10 h-10 rounded-md bg-ink dark:bg-electric-violet flex items-center justify-center text-lime dark:text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">rocket_launch</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-ink dark:text-dark-on-surface leading-none">IIC Launchpad</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IP &amp; Innovation Lab</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="#home" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span>Home</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="#ipr" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span>IPR</span>
+          </a>
+          <a href="#approvals" aria-current="page" class="flex items-center justify-between min-h-[44px] px-3 rounded-md bg-electric-violet-tint dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+              <span>Approvals</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-spark-coral-tint text-light-on-secondary-container font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span>Reports</span>
+          </a>
+          <a href="#admin" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+            <span>Admin</span>
+          </a>
+          <a href="#audit" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+            <span>Audit</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+        <div class="flex items-center gap-2 text-ink dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px] text-electric-violet dark:text-dark-primary" aria-hidden="true">lock</span>
+          <span class="font-label text-label-sm">IP Hold Default</span>
+        </div>
+        <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Your idea is safe here. Nobody sees it until you say so.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <div class="relative flex items-center w-full max-w-96 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search approvals, roles, or scope grants" placeholder="Search approvals, roles, or scope..." class="min-h-[44px] w-full pl-10 pr-4 py-2 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-ink dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-electric-violet focus:outline-none focus:ring-[3px] focus:ring-electric-violet/25">
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+            <span class="hidden sm:inline">Theme</span>
+          </button>
+
+          <button type="button" aria-label="Notifications, 4 unread" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-spark-coral text-light-on-secondary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </button>
+
+          <button type="button" class="inline-flex items-center gap-2.5 min-h-[44px] pl-1.5 pr-4 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet">
+            <span class="w-8 h-8 rounded-full bg-spark-coral text-ink font-label text-label-sm flex items-center justify-center ring-2 ring-spark-coral">SN</span>
+            <span class="flex flex-col items-start text-left">
+              <span class="font-label text-label-sm text-ink dark:text-dark-on-surface leading-tight">Prof. Siddharth Nair</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">IIC Convener</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1280px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Page Title -->
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">GOVERNANCE &amp; ACCESS CONTROL</span>
+            <h1 class="font-display text-display-md-mobile lg:text-headline-lg text-ink dark:text-dark-on-surface">
+              Approvals Queue &amp; Scope Manager
+            </h1>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-spark-coral-tint text-light-on-secondary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">pending_actions</span>
+            <span>3 pending decisions</span>
+          </span>
+        </div>
+
+        <!-- Two-Column Split: Approvals Queue (Left 6) | Scope Manager Table (Right 6) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- LEFT: Approvals Queue -->
+          <section aria-label="Approvals queue" class="xl:col-span-6 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-ink dark:text-dark-on-surface">Pending requests</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sorted by urgency</span>
+            </div>
+
+            <!-- Card 1: Public Showcase Request -->
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-electric-violet-tint dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">public</span>
+                  <span>Public showcase request</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">COP-011 · 2h ago</span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-md text-ink dark:text-dark-on-surface">Smart Drip Irrigation</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Requested by <strong>Rohan Deshmukh (Mech)</strong>. Copyright application filed on 12 Dec; requesting public gallery listing for Annual Open House.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-mint-tint text-on-mint font-label text-label-sm hover:bg-mint/30">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>Approve</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-rose-tint text-on-rose font-label text-label-sm hover:bg-rose/20">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                  <span>Reject</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble_outline</span>
+                  <span>Comment</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 2: IP Hold Release -->
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-spark-coral-tint text-light-on-secondary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock_open</span>
+                  <span>IP Hold release</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IIC-2026-PAT-019 · 5h ago</span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-md text-ink dark:text-dark-on-surface">Solar-Powered Millet Dryer</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Requested by <strong>Ananya Sharma (ECE)</strong>. Provisional filing receipt attached; team requests lifting IP Hold for hackathon demo.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-mint-tint text-on-mint font-label text-label-sm hover:bg-mint/30">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>Approve</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-rose-tint text-on-rose font-label text-label-sm hover:bg-rose/20">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                  <span>Reject</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble_outline</span>
+                  <span>Comment</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 3: Scope Request -->
+            <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-tint text-on-amber font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">key</span>
+                  <span>Scope request</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IIC-2026-PAT-042 · 1d ago</span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline text-title-md text-ink dark:text-dark-on-surface">External Attorney · Adv. Priya Menon</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Requesting 14-day read-only scope for <strong>Claims &amp; Fig. 1</strong> on Low-Cost Braille Refreshable Pad prior to IPO filing.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-mint-tint text-on-mint font-label text-label-sm hover:bg-mint/30">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  <span>Approve</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-rose-tint text-on-rose font-label text-label-sm hover:bg-rose/20">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                  <span>Reject</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble_outline</span>
+                  <span>Comment</span>
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <!-- RIGHT: Scope Manager Table -->
+          <section aria-label="Scope manager" class="xl:col-span-6 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg shadow-sm overflow-hidden flex flex-col">
+            <div class="p-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-title-lg text-ink dark:text-dark-on-surface">Scope manager</h2>
+                <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Time-bounded access grants across roles</p>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span>Grant scope</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                    <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Role</th>
+                    <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Scope chips</th>
+                    <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Start &amp; End</th>
+                    <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr>
+                    <td class="py-3.5 px-4 align-top">
+                      <p class="font-label text-label-lg text-ink dark:text-dark-on-surface">Patent Attorney</p>
+                      <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Adv. Priya Menon</p>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-electric-violet-tint dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Claims RO</span>
+                        <span class="px-2 py-0.5 rounded-full bg-electric-violet-tint dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Drawings RO</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums whitespace-nowrap">
+                      21 Dec 2026<br>04 Jan 2027
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-tint text-on-amber font-label text-label-sm whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                        <span>expires in 14 days</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-3.5 px-4 align-top">
+                      <p class="font-label text-label-lg text-ink dark:text-dark-on-surface">NAAC Assessor</p>
+                      <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">External Auditor</p>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-ink dark:text-dark-on-surface font-label text-label-sm">Audit Seals RO</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums whitespace-nowrap">
+                      21 Dec 2026<br>04 Jan 2027
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-tint text-on-amber font-label text-label-sm whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                        <span>expires in 14 days</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-3.5 px-4 align-top">
+                      <p class="font-label text-label-lg text-ink dark:text-dark-on-surface">Faculty Mentor</p>
+                      <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dr. Kavita Rao</p>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-electric-violet-tint dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Drafts RW</span>
+                        <span class="px-2 py-0.5 rounded-full bg-electric-violet-tint dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">IPR Review</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums whitespace-nowrap">
+                      01 Sep 2026<br>31 May 2027
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mint-tint text-on-mint font-label text-label-sm whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                        <span>Active</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-3.5 px-4 align-top">
+                      <p class="font-label text-label-lg text-ink dark:text-dark-on-surface">IIC Convener</p>
+                      <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prof. Siddharth Nair</p>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-ink dark:text-dark-on-surface font-label text-label-sm">Metadata RO</span>
+                        <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-ink dark:text-dark-on-surface font-label text-label-sm">Evidence Pack</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums whitespace-nowrap">
+                      01 Aug 2026<br>31 Jul 2027
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mint-tint text-on-mint font-label text-label-sm whitespace-nowrap">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                        <span>Active</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

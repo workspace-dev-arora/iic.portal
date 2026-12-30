@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draft 1 Editor · IIC-2026-PAT-042 — IIC Launchpad</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="262673da62ab0a62===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-violet': '#5B3DF5',
+        'electric-violet-tint': '#F3EEFF',
+        'electric-violet-container': '#E4DFFF',
+        'spark-coral': '#FF6B4A',
+        'spark-coral-tint': '#FFEDE9',
+        'spark-coral-container': '#FFDAD2',
+        'paper': '#FAF6EE',
+        'ink': '#12113A',
+        'ink-muted': '#43426D',
+        'lime': '#D4F55C',
+        'on-lime': '#12113A',
+        'mint': '#2FCB9A',
+        'mint-tint': '#E6FAF3',
+        'on-mint': '#0B3B2B',
+        'amber': '#FFB020',
+        'amber-tint': '#FFF6E0',
+        'on-amber': '#3D2600',
+        'rose': '#E5484D',
+        'rose-tint': '#FFEDEA',
+        'on-rose': '#181818',
+        'mist': '#E7E1D6',
+        'light-background': '#FAF6EE',
+        'light-on-background': '#12113A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12113A',
+        'light-surface-container-low': '#F4EFE4',
+        'light-surface-container': '#EFE9DC',
+        'light-surface-variant': '#E7E1D6',
+        'light-on-surface-variant': '#43426D',
+        'light-primary': '#5B3DF5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4DFFF',
+        'light-on-primary-container': '#170065',
+        'light-secondary': '#FF6B4A',
+        'light-on-secondary': '#12113A',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#3D0600',
+        'light-outline': '#7373A1',
+        'light-outline-variant': '#E7E1D6',
+        'dark-background': '#0E0D2B',
+        'dark-on-background': '#FAF6EE',
+        'dark-surface': '#1B1A45',
+        'dark-on-surface': '#FAF6EE',
+        'dark-surface-container-low': '#141338',
+        'dark-surface-container': '#242354',
+        'dark-surface-variant': '#2C2C55',
+        'dark-on-surface-variant': '#C3C2F5',
+        'dark-primary': '#725CFF',
+        'dark-on-primary': '#060606',
+        'dark-primary-container': '#3E04DB',
+        'dark-on-primary-container': '#E4DFFF',
+        'dark-secondary': '#FF6B4A',
+        'dark-on-secondary': '#12113A',
+        'dark-secondary-container': '#8C1900',
+        'dark-on-secondary-container': '#FFDAD2',
+        'dark-outline': '#8D8CBC',
+        'dark-outline-variant': '#2C2C55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'tile-lift': '220ms',
+        'seal-stamp': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tile-lift': '0ms',
+        'seal-stamp': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'tile-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'seal-stamp': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(18, 17, 58, 0.045) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .dark .paper-grain {
+      background-image: radial-gradient(rgba(250, 246, 238, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased paper-grain">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Studio Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#ipr-request" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>IPR Request</span>
+        </a>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-md bg-ink dark:bg-electric-violet flex items-center justify-center text-lime dark:text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_document</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-headline text-title-md text-ink dark:text-dark-on-surface truncate">Low-Cost Braille Refreshable Pad</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">IIC-2026-PAT-042</span>
+            </div>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Patent First Draft · Guided Form 2 Specification</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-lime font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+          <span>Protected until filing</span>
+        </span>
+        <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+        </button>
+        <div class="inline-flex items-center gap-2 min-h-[44px] pl-1.5 pr-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="w-7 h-7 rounded-full bg-electric-violet text-light-on-primary font-label text-label-sm flex items-center justify-center">AM</span>
+          <span class="font-label text-label-sm text-ink dark:text-dark-on-surface">Aarav Mehta</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Column Split-Screen Workspace -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+      <!-- LEFT PANEL: Section List with Completion Ticks & Live Word Counters -->
+      <aside aria-label="Patent specification sections" class="lg:col-span-3 bg-light-surface dark:bg-dark-surface border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between px-2">
+          <h2 class="font-headline text-title-md text-ink dark:text-dark-on-surface">Draft 1 Sections</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4 / 8 done</span>
+        </div>
+
+        <nav class="flex flex-col gap-1.5" aria-label="Specification sections">
+          <!-- Completed -->
+          <button type="button" class="w-full text-left flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 rounded-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-mint shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-lg text-ink dark:text-dark-on-surface truncate">Title of Invention</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">11 / 15</span>
+          </button>
+
+          <!-- Completed -->
+          <button type="button" class="w-full text-left flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 rounded-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-mint shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-lg text-ink dark:text-dark-on-surface truncate">Field of Invention</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">84 / 120</span>
+          </button>
+
+          <!-- Completed -->
+          <button type="button" class="w-full text-left flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 rounded-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-mint shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-lg text-ink dark:text-dark-on-surface truncate">Background &amp; Prior Art</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">248 / 300</span>
+          </button>
+
+          <!-- Active Section: Abstract -->
+          <button type="button" aria-current="step" class="w-full text-left flex items-center justify-between gap-2 min-h-[48px] px-3 py-2.5 rounded-md bg-electric-violet-tint dark:bg-dark-primary-container border border-electric-violet/30 dark:border-dark-primary">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-spark-coral shrink-0" aria-hidden="true">edit_note</span>
+              <span class="flex flex-col min-w-0">
+                <span class="font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container truncate">Abstract</span>
+                <span id="sidebar-word-count" class="font-mono text-mono-sm text-light-on-primary-container dark:text-dark-on-primary-container tabular-nums">112 / 150 words</span>
+              </span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-spark-coral shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <!-- Completed -->
+          <button type="button" class="w-full text-left flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 rounded-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-mint shrink-0" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-lg text-ink dark:text-dark-on-surface truncate">Summary of Invention</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">195 / 250</span>
+          </button>
+
+          <!-- Incomplete -->
+          <button type="button" class="w-full text-left flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 rounded-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Detailed Description</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">0 / 600</span>
+          </button>
+
+          <!-- Incomplete -->
+          <button type="button" class="w-full text-left flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 rounded-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Claims (Provisional)</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">0 / 350</span>
+          </button>
+
+          <!-- Incomplete -->
+          <button type="button" class="w-full text-left flex items-center justify-between gap-2 min-h-[44px] px-3 py-2 rounded-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Drawings &amp; Numerals</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0">2 / 3 figs</span>
+          </button>
+        </nav>
+
+        <!-- Overall Readiness -->
+        <div class="mt-auto p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-ink dark:text-dark-on-surface">Draft 1 readiness</span>
+            <span class="font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">58%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-mist dark:bg-dark-surface-variant overflow-hidden">
+            <div class="h-full bg-spark-coral rounded-full" style="width: 58%"></div>
+          </div>
+          <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Complete Abstract, Detailed Description &amp; Claims to unlock Mentor Review.
+          </p>
+        </div>
+      </aside>
+
+      <!-- CENTRE PANEL: Rich-Text Editor for Current Section -->
+      <main class="lg:col-span-5 p-gutter-lg flex flex-col gap-gutter-md min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SECTION 04</span>
+            <h1 class="font-display text-headline-lg text-ink dark:text-dark-on-surface">Abstract</h1>
+          </div>
+          <span id="editor-word-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint-tint text-on-mint font-mono text-mono-sm tabular-nums">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+            <span>112 / 150 words</span>
+          </span>
+        </div>
+
+        <!-- Rich-Text Editor Card -->
+        <div class="flex-1 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg shadow-sm flex flex-col overflow-hidden">
+          <!-- Formatting Toolbar -->
+          <div role="toolbar" aria-label="Text formatting" class="px-3 py-2 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-wrap items-center gap-1">
+            <button type="button" aria-label="Bold" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-ink dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_bold</span>
+            </button>
+            <button type="button" aria-label="Italic" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-ink dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_italic</span>
+            </button>
+            <button type="button" aria-label="Bulleted list" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-ink dark:text-dark-on-surface hover:bg-light-surface dark:hover:bg-dark-surface-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_list_bulleted</span>
+            </button>
+            <span class="w-px h-5 bg-light-outline-variant dark:bg-dark-outline-variant mx-1" aria-hidden="true"></span>
+            <button type="button" class="h-9 px-2.5 rounded-md inline-flex items-center gap-1.5 text-electric-violet dark:text-dark-primary font-label text-label-sm hover:bg-light-surface dark:hover:bg-dark-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pin</span>
+              <span>Insert Ref. Numeral</span>
+            </button>
+            <div class="ml-auto flex items-center gap-1">
+              <button type="button" aria-label="Undo" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-variant">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span>
+              </button>
+              <button type="button" aria-label="Redo" class="w-9 h-9 rounded-md inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-variant">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">redo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Editable Writing Surface -->
+          <div class="p-gutter-lg flex-1 flex flex-col gap-4">
+            <label for="abstract-editor" class="sr-only">Abstract text editor</label>
+            <textarea id="abstract-editor" rows="13" oninput="updateWordCount(this.value)" class="w-full flex-1 resize-none border-0 bg-transparent p-0 font-body text-body-lg text-ink dark:text-dark-on-surface focus:ring-0 focus:outline-none leading-relaxed">A refreshable tactile Braille display module (10) for rendering regional-language STEM notation is disclosed. The module comprises a stacked piezoelectric actuator array (12) coupled to an array of bistable polymeric pins (14) arranged in six-dot and eight-dot Braille cells. A low-power microcontroller (16) receives Unicode-to-Braille tables over a serial interface and drives individual actuator rows via a multiplexed high-voltage shift register (18), latching pin displacement mechanically without continuous holding current. An integrated optical-home sensor (20) calibrates pin stroke height to 0.7 mm, enabling an affordable tactile learning surface for classrooms. [Fig. 1]</textarea>
+
+            <!-- Inline Flag Notice -->
+            <div class="rounded-md bg-rose-tint border border-rose p-3 flex items-start gap-2.5 text-on-rose">
+              <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+              <p class="font-body text-label-sm">
+                <span class="font-label">Promotional term detected:</span> Replace <span class="font-mono font-semibold">&#34;affordable&#34;</span> with measurable technical language (e.g., <span class="font-mono">&#34;low-power, reduced-part-count&#34;</span>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT PANEL: Instruction Panel, Mint Good / Rose Bad Examples & Automated Checks -->
+      <aside aria-label="Guidance and automated checks" class="lg:col-span-4 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t lg:border-t-0 lg:border-l border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Format Rule -->
+        <section class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-1.5">
+          <div class="flex items-center gap-2 text-electric-violet dark:text-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <h2 class="font-headline text-title-md text-ink dark:text-dark-on-surface">Format rule · IPO Rule 13(7)</h2>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Keep the abstract concise and under <strong>150 words</strong>. State the technical problem, core mechanism, and include drawing reference numerals in parentheses, e.g. <span class="font-mono text-mono-sm text-ink dark:text-dark-on-surface">(10)</span>.
+          </p>
+        </section>
+
+        <!-- Good Example Card (Mint) -->
+        <section class="rounded-lg bg-mint-tint border border-mint p-gutter-md text-on-mint flex flex-col gap-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">thumb_up</span>
+            <h3 class="font-label text-label-lg">Good example</h3>
+          </div>
+          <p class="font-body text-label-sm leading-relaxed text-pretty">
+            “A tactile actuator assembly (10) comprises a piezoelectric stack (12) driving a bistable latch (14) to retain pin elevation without continuous bias current, reducing standby power below 15 mW. [Fig. 1]”
+          </p>
+        </section>
+
+        <!-- Bad Example Card (Rose) -->
+        <section class="rounded-lg bg-rose-tint border border-rose p-gutter-md text-on-rose flex flex-col gap-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">thumb_down</span>
+            <h3 class="font-label text-label-lg">Bad example</h3>
+          </div>
+          <p class="font-body text-label-sm leading-relaxed text-pretty">
+            “Our revolutionary, affordable Braille pad is the world’s best educational gadget for students and solves every accessibility problem effortlessly.”
+          </p>
+        </section>
+
+        <!-- Automated Checks Checklist (Blocking vs Advisory) -->
+        <section class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-md text-ink dark:text-dark-on-surface">Automated checks</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1 blocking</span>
+          </div>
+
+          <ul class="flex flex-col gap-2.5">
+            <li class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-label-sm text-ink dark:text-dark-on-surface">Word count ≤ 150 words</span>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full bg-mint-tint text-on-mint font-label text-label-sm">Pass</span>
+            </li>
+
+            <li class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-mint shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span class="font-body text-label-sm text-ink dark:text-dark-on-surface">Reference numerals in ()</span>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full bg-mint-tint text-on-mint font-label text-label-sm">Pass (6)</span>
+            </li>
+
+            <li class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-rose shrink-0 mt-0.5" aria-hidden="true">block</span>
+                <span class="font-body text-label-sm text-ink dark:text-dark-on-surface">No promotional adjectives</span>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full bg-rose-tint text-on-rose font-label text-label-sm">Blocking</span>
+            </li>
+
+            <li class="flex items-start justify-between gap-2 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-start gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-amber shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <span class="font-body text-label-sm text-ink dark:text-dark-on-surface">Verify Fig. 1 numeral (20) matches drawing</span>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full bg-amber-tint text-on-amber font-label text-label-sm">Advisory</span>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px] text-mint" aria-hidden="true">cloud_done</span>
+        <span class="font-body text-label-sm">Saved 14s ago · Private IP Hold</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span>Save draft</span>
+        </button>
+
+        <button type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-light-surface dark:bg-dark-surface border border-electric-violet text-electric-violet dark:text-dark-on-primary-container font-label text-label-lg hover:bg-electric-violet-tint dark:hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+          <span>Run checks</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:-translate-y-0.5 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+          <span data-design-text-token="label-lg">Submit for review</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function updateWordCount(text) {
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const sidebar = document.getElementById('sidebar-word-count');
+      const pill = document.getElementById('editor-word-pill');
+      if (sidebar) sidebar.textContent = words + ' / 150 words';
+      if (pill) pill.querySelector('span:last-child').textContent = words + ' / 150 words';
+    }
+  </script>
+
+
+</body></html>

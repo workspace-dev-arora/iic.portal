@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convener Dashboard — IIC Launchpad</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="262673da62ab0a62===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-violet': '#5B3DF5',
+        'electric-violet-tint': '#F3EEFF',
+        'electric-violet-container': '#E4DFFF',
+        'spark-coral': '#FF6B4A',
+        'spark-coral-tint': '#FFEDE9',
+        'spark-coral-container': '#FFDAD2',
+        'paper': '#FAF6EE',
+        'ink': '#12113A',
+        'ink-muted': '#43426D',
+        'lime': '#D4F55C',
+        'on-lime': '#12113A',
+        'mint': '#2FCB9A',
+        'mint-tint': '#E6FAF3',
+        'on-mint': '#0B3B2B',
+        'amber': '#FFB020',
+        'amber-tint': '#FFF6E0',
+        'on-amber': '#3D2600',
+        'rose': '#E5484D',
+        'rose-tint': '#FFEDEA',
+        'on-rose': '#181818',
+        'mist': '#E7E1D6',
+        'light-background': '#FAF6EE',
+        'light-on-background': '#12113A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12113A',
+        'light-surface-container-low': '#F4EFE4',
+        'light-surface-container': '#EFE9DC',
+        'light-surface-variant': '#E7E1D6',
+        'light-on-surface-variant': '#43426D',
+        'light-primary': '#5B3DF5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4DFFF',
+        'light-on-primary-container': '#170065',
+        'light-secondary': '#FF6B4A',
+        'light-on-secondary': '#12113A',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#3D0600',
+        'light-outline': '#7373A1',
+        'light-outline-variant': '#E7E1D6',
+        'dark-background': '#0E0D2B',
+        'dark-on-background': '#FAF6EE',
+        'dark-surface': '#1B1A45',
+        'dark-on-surface': '#FAF6EE',
+        'dark-surface-container-low': '#141338',
+        'dark-surface-container': '#242354',
+        'dark-surface-variant': '#2C2C55',
+        'dark-on-surface-variant': '#C3C2F5',
+        'dark-primary': '#725CFF',
+        'dark-on-primary': '#060606',
+        'dark-primary-container': '#3E04DB',
+        'dark-on-primary-container': '#E4DFFF',
+        'dark-secondary': '#FF6B4A',
+        'dark-on-secondary': '#12113A',
+        'dark-secondary-container': '#8C1900',
+        'dark-on-secondary-container': '#FFDAD2',
+        'dark-outline': '#8D8CBC',
+        'dark-outline-variant': '#2C2C55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'tile-lift': '220ms',
+        'seal-stamp': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tile-lift': '0ms',
+        'seal-stamp': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'tile-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'seal-stamp': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(18, 17, 58, 0.045) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .dark .paper-grain {
+      background-image: radial-gradient(rgba(250, 246, 238, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased paper-grain">
+  <div class="min-h-screen flex">
+    <!-- Left Navigation Rail -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-screen bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-10 h-10 rounded-md bg-ink dark:bg-electric-violet flex items-center justify-center text-lime dark:text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">rocket_launch</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-ink dark:text-dark-on-surface leading-none">IIC Launchpad</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IP &amp; Innovation Lab</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="#home" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span>Home</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="#ipr" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span>IPR</span>
+          </a>
+          <a href="#approvals" class="flex items-center justify-between min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+              <span>Approvals</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-spark-coral-tint text-light-on-secondary-container font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#reports" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md bg-electric-violet-tint dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span>Reports</span>
+          </a>
+          <a href="#admin" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+            <span>Admin</span>
+          </a>
+          <a href="#audit" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+            <span>Audit</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 min-h-[44px] px-3 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+        <div class="flex items-center gap-2 text-ink dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px] text-electric-violet dark:text-dark-primary" aria-hidden="true">lock</span>
+          <span class="font-label text-label-sm">IP Hold Default</span>
+        </div>
+        <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Your idea is safe here. Nobody sees it until you say so.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <div class="relative flex items-center w-full max-w-96 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search departments, mentors, or filing IDs" placeholder="Search departments, mentors, or filings..." class="min-h-[44px] w-full pl-10 pr-4 py-2 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-ink dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-electric-violet focus:outline-none focus:ring-[3px] focus:ring-electric-violet/25">
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+            <span class="hidden sm:inline">Theme</span>
+          </button>
+
+          <button type="button" aria-label="Notifications, 4 unread" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-ink dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-spark-coral text-light-on-secondary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">4</span>
+            </span>
+          </button>
+
+          <button type="button" class="inline-flex items-center gap-2.5 min-h-[44px] pl-1.5 pr-4 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet">
+            <span class="w-8 h-8 rounded-full bg-spark-coral text-ink font-label text-label-sm flex items-center justify-center ring-2 ring-spark-coral">SN</span>
+            <span class="flex flex-col items-start text-left">
+              <span class="font-label text-label-sm text-ink dark:text-dark-on-surface leading-tight">Prof. Siddharth Nair</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">IIC Convener</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Convener Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Header & Role Privacy Notice -->
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Q4 2026 · CAMPUS INNOVATION OVERVIEW</span>
+            <h1 class="font-display text-display-md-mobile lg:text-headline-lg text-ink dark:text-dark-on-surface">
+              Convener Dashboard
+            </h1>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-sm">IPR draft content is hidden for your role</span>
+          </div>
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <!-- Big Number Tile 1: Active Projects -->
+          <article class="md:col-span-4 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Active projects</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-mint-tint text-on-mint font-label text-label-sm">+6 this month</span>
+            </div>
+            <div class="flex items-end justify-between gap-4">
+              <span class="font-display text-display-lg text-ink dark:text-dark-on-surface tabular-nums leading-none">42</span>
+              <svg viewBox="0 0 80 28" class="w-20 h-7 text-electric-violet dark:text-dark-primary shrink-0" aria-hidden="true">
+                <polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="2,22 16,19 30,21 44,13 58,10 78,4"></polyline>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Big Number Tile 2: IPR Filings This Quarter -->
+          <article class="md:col-span-4 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">IPR filings this quarter</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-electric-violet-tint dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">9 Pat · 5 Copy</span>
+            </div>
+            <div class="flex items-end justify-between gap-4">
+              <span class="font-display text-display-lg text-ink dark:text-dark-on-surface tabular-nums leading-none">14</span>
+              <svg viewBox="0 0 80 28" class="w-20 h-7 text-mint shrink-0" aria-hidden="true">
+                <polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="2,24 18,22 32,16 48,15 64,9 78,5"></polyline>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Big Number Tile 3: Stalled Projects -->
+          <article class="md:col-span-4 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Stalled projects</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-tint text-on-amber font-label text-label-sm">&gt; 14d idle</span>
+            </div>
+            <div class="flex items-end justify-between gap-4">
+              <span class="font-display text-display-lg text-ink dark:text-dark-on-surface tabular-nums leading-none">5</span>
+              <svg viewBox="0 0 80 28" class="w-20 h-7 text-spark-coral shrink-0" aria-hidden="true">
+                <polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="2,10 18,12 34,16 50,15 66,20 78,22"></polyline>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Bar Chart: Projects by Department (6 cols) -->
+          <section aria-label="Projects by department" class="md:col-span-6 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-ink dark:text-dark-on-surface">Projects by department</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">42 total</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-16 font-label text-label-sm text-ink dark:text-dark-on-surface">CSE</span>
+                <div class="flex-1 h-6 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full bg-electric-violet rounded-md" style="width: 80%"></div>
+                </div>
+                <span class="w-8 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">16</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-16 font-label text-label-sm text-ink dark:text-dark-on-surface">ECE</span>
+                <div class="flex-1 h-6 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full bg-spark-coral rounded-md" style="width: 55%"></div>
+                </div>
+                <span class="w-8 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">11</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-16 font-label text-label-sm text-ink dark:text-dark-on-surface">Mech</span>
+                <div class="flex-1 h-6 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full bg-mint rounded-md" style="width: 40%"></div>
+                </div>
+                <span class="w-8 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">8</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-16 font-label text-label-sm text-ink dark:text-dark-on-surface">Biotech</span>
+                <div class="flex-1 h-6 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full bg-amber rounded-md" style="width: 22%"></div>
+                </div>
+                <span class="w-8 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">4</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-16 font-label text-label-sm text-ink dark:text-dark-on-surface">Design</span>
+                <div class="flex-1 h-6 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full bg-ink dark:bg-dark-on-surface-variant rounded-md" style="width: 16%"></div>
+                </div>
+                <span class="w-8 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">3</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- IPR Pipeline Funnel by Stage (6 cols) -->
+          <section aria-label="IPR pipeline funnel by stage" class="md:col-span-6 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-ink dark:text-dark-on-surface">IPR pipeline funnel</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">By stage</span>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span class="font-label text-label-lg text-ink dark:text-dark-on-surface">1. Idea</span>
+                <div class="flex items-center gap-3">
+                  <div class="w-36 h-2.5 rounded-full bg-mist dark:bg-dark-surface-variant overflow-hidden">
+                    <div class="h-full bg-ink dark:bg-dark-on-surface rounded-full" style="width: 100%"></div>
+                  </div>
+                  <span class="w-6 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">18</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span class="font-label text-label-lg text-ink dark:text-dark-on-surface">2. Draft 1</span>
+                <div class="flex items-center gap-3">
+                  <div class="w-36 h-2.5 rounded-full bg-mist dark:bg-dark-surface-variant overflow-hidden">
+                    <div class="h-full bg-spark-coral rounded-full" style="width: 65%"></div>
+                  </div>
+                  <span class="w-6 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">11</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span class="font-label text-label-lg text-ink dark:text-dark-on-surface">3. Draft 2</span>
+                <div class="flex items-center gap-3">
+                  <div class="w-36 h-2.5 rounded-full bg-mist dark:bg-dark-surface-variant overflow-hidden">
+                    <div class="h-full bg-electric-violet rounded-full" style="width: 42%"></div>
+                  </div>
+                  <span class="w-6 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">7</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span class="font-label text-label-lg text-ink dark:text-dark-on-surface">4. Filing-ready</span>
+                <div class="flex items-center gap-3">
+                  <div class="w-36 h-2.5 rounded-full bg-mist dark:bg-dark-surface-variant overflow-hidden">
+                    <div class="h-full bg-amber rounded-full" style="width: 24%"></div>
+                  </div>
+                  <span class="w-6 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">4</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-2.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span class="font-label text-label-lg text-ink dark:text-dark-on-surface">5. Filed</span>
+                <div class="flex items-center gap-3">
+                  <div class="w-36 h-2.5 rounded-full bg-mist dark:bg-dark-surface-variant overflow-hidden">
+                    <div class="h-full bg-mint rounded-full" style="width: 14%"></div>
+                  </div>
+                  <span class="w-6 text-right font-mono text-mono-sm text-ink dark:text-dark-on-surface tabular-nums">2</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Mentor Load List (7 cols) -->
+          <section aria-label="Mentor load" class="md:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-ink dark:text-dark-on-surface">Mentor load</h2>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active mentees &amp; review queue</span>
+            </div>
+
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <div class="py-2.5 first:pt-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-mint text-on-mint font-label text-label-sm flex items-center justify-center ring-2 ring-mint shrink-0">KR</span>
+                  <div class="min-w-0">
+                    <p class="font-label text-label-lg text-ink dark:text-dark-on-surface truncate">Dr. Kavita Rao</p>
+                    <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ECE · 6 active projects</p>
+                  </div>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-full bg-amber-tint text-on-amber font-label text-label-sm">2 reviews due</span>
+              </div>
+
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-mint text-on-mint font-label text-label-sm flex items-center justify-center ring-2 ring-mint shrink-0">AK</span>
+                  <div class="min-w-0">
+                    <p class="font-label text-label-lg text-ink dark:text-dark-on-surface truncate">Prof. Arvind Kulkarni</p>
+                    <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CSE · 5 active projects</p>
+                  </div>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-full bg-amber-tint text-on-amber font-label text-label-sm">1 review due</span>
+              </div>
+
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-mint text-on-mint font-label text-label-sm flex items-center justify-center ring-2 ring-mint shrink-0">MI</span>
+                  <div class="min-w-0">
+                    <p class="font-label text-label-lg text-ink dark:text-dark-on-surface truncate">Dr. Meera Iyer</p>
+                    <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mech · 4 active projects</p>
+                  </div>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-full bg-mint-tint text-on-mint font-label text-label-sm">On track</span>
+              </div>
+
+              <div class="py-2.5 last:pb-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-mint text-on-mint font-label text-label-sm flex items-center justify-center ring-2 ring-mint shrink-0">RD</span>
+                  <div class="min-w-0">
+                    <p class="font-label text-label-lg text-ink dark:text-dark-on-surface truncate">Dr. Rohan Deshmukh</p>
+                    <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Biotech · 2 active projects</p>
+                  </div>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-full bg-mint-tint text-on-mint font-label text-label-sm">On track</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Prominent Highlighted Tile: Generate Evidence Pack (5 cols) -->
+          <section aria-label="Generate evidence pack" class="md:col-span-5 rounded-lg bg-spark-coral text-ink p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink text-lime font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">folder_zip</span>
+                  <span>NAAC / IIC Quarterly</span>
+                </span>
+                <span class="font-mono text-mono-sm">Q4 2026</span>
+              </div>
+              <h2 class="font-display text-headline-md text-ink mt-1">
+                Generate evidence pack
+              </h2>
+              <p class="font-body text-body-md text-ink/90 text-pretty">
+                Compile timestamped SHA-256 seals, filing receipts, and mentor sign-offs into one audit-ready dossier without exposing private drafts.
+              </p>
+            </div>
+
+            <button type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-ink text-lime font-label text-label-lg hover:-translate-y-0.5 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              <span>Generate evidence pack</span>
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

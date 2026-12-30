@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — IIC Launchpad</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="262673da62ab0a62===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-violet': '#5B3DF5',
+        'electric-violet-tint': '#F3EEFF',
+        'electric-violet-container': '#E4DFFF',
+        'spark-coral': '#FF6B4A',
+        'spark-coral-tint': '#FFEDE9',
+        'spark-coral-container': '#FFDAD2',
+        'paper': '#FAF6EE',
+        'ink': '#12113A',
+        'ink-muted': '#43426D',
+        'lime': '#D4F55C',
+        'on-lime': '#12113A',
+        'mint': '#2FCB9A',
+        'mint-tint': '#E6FAF3',
+        'on-mint': '#0B3B2B',
+        'amber': '#FFB020',
+        'amber-tint': '#FFF6E0',
+        'on-amber': '#3D2600',
+        'rose': '#E5484D',
+        'rose-tint': '#FFEDEA',
+        'on-rose': '#181818',
+        'mist': '#E7E1D6',
+        'light-background': '#FAF6EE',
+        'light-on-background': '#12113A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12113A',
+        'light-surface-container-low': '#F4EFE4',
+        'light-surface-container': '#EFE9DC',
+        'light-surface-variant': '#E7E1D6',
+        'light-on-surface-variant': '#43426D',
+        'light-primary': '#5B3DF5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4DFFF',
+        'light-on-primary-container': '#170065',
+        'light-secondary': '#FF6B4A',
+        'light-on-secondary': '#12113A',
+        'light-secondary-container': '#FFDAD2',
+        'light-on-secondary-container': '#3D0600',
+        'light-outline': '#7373A1',
+        'light-outline-variant': '#E7E1D6',
+        'dark-background': '#0E0D2B',
+        'dark-on-background': '#FAF6EE',
+        'dark-surface': '#1B1A45',
+        'dark-on-surface': '#FAF6EE',
+        'dark-surface-container-low': '#141338',
+        'dark-surface-container': '#242354',
+        'dark-surface-variant': '#2C2C55',
+        'dark-on-surface-variant': '#C3C2F5',
+        'dark-primary': '#725CFF',
+        'dark-on-primary': '#060606',
+        'dark-primary-container': '#3E04DB',
+        'dark-on-primary-container': '#E4DFFF',
+        'dark-secondary': '#FF6B4A',
+        'dark-on-secondary': '#12113A',
+        'dark-secondary-container': '#8C1900',
+        'dark-on-secondary-container': '#FFDAD2',
+        'dark-outline': '#8D8CBC',
+        'dark-outline-variant': '#2C2C55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'tile-lift': '220ms',
+        'seal-stamp': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tile-lift': '0ms',
+        'seal-stamp': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'tile-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'seal-stamp': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(18, 17, 58, 0.045) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .dark .paper-grain {
+      background-image: radial-gradient(rgba(250, 246, 238, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased paper-grain">
+  <main class="min-h-screen w-full max-w-[1360px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex items-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+      <!-- Left Column: Editorial Headline + Floating Collage of 3 Project Cards & a Seal -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-ink dark:bg-electric-violet flex items-center justify-center text-lime dark:text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">rocket_launch</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-ink dark:text-dark-on-surface leading-none">IIC Launchpad</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Institution&#39;s Innovation Council</span>
+          </div>
+        </div>
+
+        <!-- Big Headline & Subtext -->
+        <div class="flex flex-col gap-gutter-md max-w-2xl">
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-ink dark:text-dark-on-surface text-balance">
+            Where campus ideas become protected work
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            Document lab prototypes in private repositories, iterate through guided patent and copyright drafts with faculty mentors, and seal every milestone with a verifiable timestamp.
+          </p>
+        </div>
+
+        <!-- Floating Collage: 3 Project Cards + 1 Wax Seal -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center pt-2">
+          <!-- Project Card 1 -->
+          <article class="sm:col-span-6 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md shadow-sm transition-transform duration-tile-lift ease-tile-lift hover:-translate-y-0.5 sm:-rotate-1 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-spark-coral-tint text-light-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_note</span>
+                <span>Draft 2</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PAT-019</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-ink dark:text-dark-on-surface">Solar-Powered Millet Dryer</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Rohan Deshmukh · Mech Engg</p>
+            </div>
+          </article>
+
+          <!-- Project Card 2 (IP Hold Vault State) -->
+          <article class="sm:col-span-6 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md shadow-sm transition-transform duration-tile-lift ease-tile-lift hover:-translate-y-0.5 sm:rotate-1 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink text-lime font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                <span>IP Hold</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PAT-042</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-ink dark:text-dark-on-surface">Braille Refreshable Pad</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ananya Sharma · ECE</p>
+            </div>
+          </article>
+
+          <!-- Project Card 3 -->
+          <article class="sm:col-span-7 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md shadow-sm transition-transform duration-tile-lift ease-tile-lift hover:-translate-y-0.5 sm:rotate-1 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-mint-tint text-on-mint font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span>Filed · IPO India</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">COP-008</span>
+            </div>
+            <div>
+              <h2 class="font-title text-title-md text-ink dark:text-dark-on-surface">Kaveri River Silt Sensor</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Vikram Iyer · Civil Engg</p>
+            </div>
+          </article>
+
+          <!-- Floating Wax Seal Stamp -->
+          <div class="sm:col-span-5 flex items-center justify-center">
+            <div class="w-36 h-36 rounded-full bg-spark-coral-tint dark:bg-dark-secondary-container border-4 border-dashed border-spark-coral flex flex-col items-center justify-center text-center p-3 shadow-sm -rotate-3">
+              <span class="material-symbols-outlined text-[22px] text-light-on-secondary-container dark:text-dark-on-secondary-container" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container uppercase tracking-wider">IIC Sealed</span>
+              <span class="font-mono text-mono-sm text-ink dark:text-dark-on-surface mt-1">9f4c...8a2e</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">18 Dec 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Clean Sign-In Card -->
+      <section class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="w-full max-w-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-2">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-electric-violet-tint text-light-on-primary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shield_lock</span>
+              <span>Campus SSO</span>
+            </span>
+            <h2 class="font-headline text-headline-md text-ink dark:text-dark-on-surface mt-1">
+              Open your lab notebook
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Your idea is safe here. Nobody sees it until you say so.
+            </p>
+          </div>
+
+          <!-- Primary SSO Action -->
+          <div class="flex flex-col gap-3">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-3 min-h-[48px] w-full px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-electric-violet focus-visible:ring-offset-2">
+              <!-- Google & Microsoft Icons -->
+              <span class="inline-flex items-center gap-1.5 bg-light-surface rounded-full px-2 py-1 shrink-0" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                  <path d="M21.805 10.023H12.2v3.955h5.515c-.238 1.275-.958 2.355-2.04 3.077v2.558h3.3c1.932-1.778 3.046-4.398 3.046-7.508 0-.705-.064-1.384-.216-2.082Z" fill="#4285F4"></path>
+                  <path d="M12.2 22c2.755 0 5.066-.914 6.755-2.387l-3.3-2.558c-.914.613-2.083.975-3.455.975-2.656 0-4.906-1.793-5.71-4.205H3.08v2.64C4.76 19.798 8.21 22 12.2 22Z" fill="#34A853"></path>
+                  <path d="M6.49 13.825a5.98 5.98 0 0 1 0-3.65V7.535H3.08a9.997 9.997 0 0 0 0 8.93l3.41-2.64Z" fill="#FBBC05"></path>
+                  <path d="M12.2 5.97c1.498 0 2.842.515 3.902 1.527l2.927-2.927C17.261 2.925 14.95 2 12.2 2 8.21 2 4.76 4.202 3.08 7.535l3.41 2.64C7.294 7.763 9.544 5.97 12.2 5.97Z" fill="#EA4335"></path>
+                </svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"></rect>
+                  <rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"></rect>
+                  <rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"></rect>
+                  <rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"></rect>
+                </svg>
+              </span>
+              <span data-design-text-token="label-lg">Continue with college account</span>
+            </button>
+
+            <div class="flex items-center justify-center gap-2 text-center pt-1">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Supports @college.ac.in &amp; @edu.in SSO</span>
+            </div>
+          </div>
+
+          <!-- Role Note -->
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-start gap-3">
+            <span class="material-symbols-outlined text-[18px] text-spark-coral shrink-0 mt-0.5" aria-hidden="true">groups</span>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Students, faculty mentors, and IIC office bearers automatically land in their role workspace.
+            </p>
+          </div>
+
+          <!-- DPDP Consent Privacy Note -->
+          <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md text-pretty">
+            By continuing, you grant DPDP Act 2023 consent for campus identity verification and IP timestamping. Drafts remain locked in IP Hold until you choose to share or file.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+
+</body></html>
